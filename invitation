@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>शुभ विवाह — Sujan weds Shiksha</title>
+    <!-- Google Fonts: Mukta (Sans-serif matching reference) & Rozha One (Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* Using Mukta as primary body font to match reference style */
+            font-family: 'Mukta', 'Tiro Devanagari Hindi', sans-serif;
+            background: #3D0E14;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #2B1B17;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            background: #4A1219;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+        }
+
+        :root {
+            --burgundy: #4A1219;
+            --burgundy-dark: #3D0E14;
+            --ivory: #FAF3E6;
+            --ivory-light: #FFFCF5;
+            --crimson: #6E1423;
+            --gold: #C59B47;
+            --gold-light: #D4AF6B;
+            --espresso: #2B1B17;
+        }
+
+        /* ---------- DECOR ---------- */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        .gold-divider i {
+            font-style: normal;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .corner-flourish {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .corner-flourish svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.2;
+        }
+
+        .corner-tl {
+            top: 8px;
+            left: 8px;
+        }
+
+        .corner-tr {
+            top: 8px;
+            right: 8px;
+            transform: scaleX(-1);
+        }
+
+        .corner-bl {
+            bottom: 8px;
+            left: 8px;
+            transform: scaleY(-1);
+        }
+
+        .corner-br {
+            bottom: 8px;
+            right: 8px;
+            transform: scale(-1, -1);
+        }
+
+        .parchment {
+            /* Keep your existing color and texture */
+            background-color: var(--ivory);
+            background-image: url('image.png');
+            /* Add your downloaded image here */
+
+            /* Make sure the border image fits the card */
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+
+            /* Keep your existing padding and box-shadow */
+            border: 2px solid var(--gold);
+            /* ... rest of your styles ... */
+        }
+
+        /* ---------- FLOATING UI ---------- */
+        .lang-switch {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 999;
+            display: flex;
+            background: var(--ivory);
+            border-radius: 40px;
+            border: 1.5px solid var(--gold);
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: var(--espresso);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .lang-switch button.active {
+            background: var(--crimson);
+            color: var(--ivory);
+        }
+
+        .lang-switch button:first-child {
+            border-radius: 40px 0 0 40px;
+        }
+
+        .lang-switch button:last-child {
+            border-radius: 0 40px 40px 0;
+        }
+
+        .audio-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 20px;
+            z-index: 999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ivory);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: 0.2s;
+            font-size: 20px;
+            color: var(--crimson);
+            font-weight: 700;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .scroll-tab {
+            position: fixed;
+            bottom: 24px;
+            right: 12px;
+            z-index: 999;
+            background: var(--ivory);
+            border: 1.5px solid var(--gold);
+            border-radius: 30px;
+            padding: 8px 10px 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Mukta', sans-serif;
+            color: var(--espresso);
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+        .scroll-tab:hover {
+            background: var(--gold);
+            color: var(--ivory);
+        }
+
+        .scroll-tab svg {
+            transform: rotate(90deg);
+            width: 14px;
+            height: 14px;
+        }
+
+        #petals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -20px;
+            background: rgba(180, 80, 100, 0.25);
+            border-radius: 50% 0 50% 50%;
+            animation: fall linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(1);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .petal {
+                animation: none;
+                display: none;
+            }
+        }
+
+        /* ---------- SECTIONS ---------- */
+        .section {
+            position: relative;
+            z-index: 2;
+            padding: 20px 16px 30px;
+            scroll-margin-top: 20px;
+        }
+
+        /* ---------- COVER ---------- */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: linear-gradient(145deg, #3D0E14 0%, #4A1219 50%, #2b0a0f 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            text-align: center;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        #cover.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #cover .cover-content {
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #cover .cover-title {
+            font-family: 'Rozha One', 'Yatra One', serif;
+            font-size: clamp(28px, 8vw, 42px);
+            color: var(--gold);
+            text-shadow: 0 2px 20px rgba(197, 155, 71, 0.3);
+            line-height: 1.3;
+        }
+
+        #cover .cover-sub {
+            font-family: 'Mukta', sans-serif;
+            font-size: clamp(16px, 4vw, 20px);
+            color: #e8d5b0;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        #cover .cover-seal {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #8B1E2F, #6E1423 60%, #4A1219);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(197, 155, 71, 0.25), inset 0 0 30px rgba(0, 0, 0, 0.4);
+            transition: 0.3s;
+            position: relative;
+            margin: 10px 0;
+        }
+
+        #cover .cover-seal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(197, 155, 71, 0.45);
+        }
+
+        #cover .cover-seal span {
+            font-family: 'Mukta', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ivory);
+            text-align: center;
+            line-height: 1.4;
+            padding: 0 12px;
+            letter-spacing: 0.5px;
+        }
+
+        #cover .cover-seal::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1px dashed rgba(197, 155, 71, 0.5);
+            pointer-events: none;
+        }
+
+        #cover .cover-ornament {
+            color: var(--gold);
+            font-size: 22px;
+            letter-spacing: 8px;
+            opacity: 0.7;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero-palace {
+            background: linear-gradient(180deg, #2E0A10 0%, #4A1219 40%, #3D0E14 100%);
+            padding: 30px 16px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-frame {
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto 16px;
+            border-radius: 170px 170px 12px 12px / 90px 90px 12px 12px;
+            border: 4px solid var(--gold);
+            box-shadow: inset 0 0 0 6px var(--ivory), inset 0 0 0 8px var(--gold), 0 16px 40px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 3/3.6;
+            background: #1a0a0c;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-arch-decor {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110%;
+            height: 120px;
+            z-index: 3;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M20,120 Q20,60 100,20 Q200,-10 300,20 Q380,60 380,120' fill='none' stroke='%23C59B47' stroke-width='3'/%3E%3Cpath d='M30,120 Q30,70 105,30 Q200,5 295,30 Q370,70 370,120' fill='none' stroke='%23C59B47' stroke-width='1' opacity='0.6'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+        }
+
+        .om-emblem {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .om-emblem svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .om-emblem .om-text {
+            position: absolute;
+            font-family: 'Rozha One', serif;
+            font-size: 32px;
+            color: var(--gold);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-title {
+            font-family: 'Rozha One', serif;
+            color: var(--gold);
+            font-size: 24px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .hero-sub {
+            font-family: 'Mukta', sans-serif;
+            color: #d4c5a8;
+            font-size: 16px;
+            margin: 6px 0;
+            line-height: 1.8;
+        }
+
+        .hero-shloka {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            color: #d4c5a8;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 340px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .scroll-cue {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--gold);
+            font-family: 'Mukta', sans-serif;
+            font-size: 13px;
+            margin-top: 18px;
+            opacity: 0.85;
+            cursor: pointer;
+        }
+
+        .scroll-cue svg {
+            width: 20px;
+            height: 20px;
+            animation: bounceDown 1.8s infinite;
+        }
+
+        @keyframes bounceDown {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* ---------- INVITATION CARD ---------- */
+        .invitation-card {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .invitation-card .card-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(32px, 9vw, 44px);
+            color: var(--crimson);
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+
+        .invitation-card .card-sub {
+            font-family: 'Mukta', sans-serif;
+            font-size: 16px;
+            color: var(--espresso);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .invitation-card .invite-body {
+            font-family: 'Mukta', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--espresso);
+            margin: 14px 0;
+            padding: 0 4px;
+        }
+
+        .invitation-card .couple-name {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(26px, 7vw, 34px);
+            color: var(--crimson);
+            display: block;
+            margin: 4px 0;
+            line-height: 1.3;
+        }
+
+        .invitation-card .parents {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: #5a3a2a;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .invitation-card .closing {
+            font-family: 'Mukta', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--espresso);
+            margin-top: 10px;
+            padding: 0 4px;
+        }
+
+        /* ---------- COUPLE SHOWCASE ---------- */
+        .couple-grid {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .couple-frame {
+            flex: 1;
+            max-width: 170px;
+            text-align: center;
+        }
+
+        .couple-arch {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 80px 80px 6px 6px / 30% 30% 6px 6px;
+            border: 2px solid var(--gold);
+            background: var(--ivory-light);
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .couple-arch svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .couple-label {
+            font-family: 'Mukta', sans-serif;
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .couple-name-small {
+            font-family: 'Rozha One', serif;
+            font-size: 18px;
+            color: var(--crimson);
+            line-height: 1.3;
+            margin: 2px 0;
+        }
+
+        .couple-parents {
+            font-family: 'Mukta', sans-serif;
+            font-size: 12px;
+            color: #6b4a3a;
+            line-height: 1.5;
+        }
+
+        .shubh-vivah {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 18px;
+            color: var(--crimson);
+            margin-top: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* ---------- SCRATCH CARD ---------- */
+        .scratch-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .scratch-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(24px, 7vw, 30px);
+            color: var(--crimson);
+            margin-bottom: 10px;
+        }
+
+        .scratch-heart-wrap {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            margin: 0 auto 14px;
+            cursor: crosshair;
+        }
+
+        .scratch-heart-bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0e4d0;
+            clip-path: path('M110,190 C40,130 0,90 0,50 C0,20 20,0 55,0 C80,0 100,15 110,30 C120,15 140,0 165,0 C200,0 220,20 220,50 C220,90 180,130 110,190 Z');
+        }
+
+        .scratch-heart-bg .revealed-content {
+            text-align: center;
+            padding: 10px;
+            transform: translateY(-8px);
+        }
+
+        .scratch-heart-bg .revealed-content .event-label {
+            font-family: 'Mukta', sans-serif;
+            font-size: 13px;
+            color: #5a3a2a;
+            font-weight: 500;
+        }
+
+        .scratch-heart-bg .revealed-content .event-date {
+            font-family: 'Rozha One', serif;
+            font-size: 22px;
+            color: var(--crimson);
+            line-height: 1.2;
+        }
+
+        .scratch-heart-bg .revealed-content .event-time {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: #4a2a1a;
+            margin-top: 2px;
+        }
+
+        #scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: path('M110,190 C40,130 0,90 0,50 C0,20 20,0 55,0 C80,0 100,15 110,30 C120,15 140,0 165,0 C200,0 220,20 220,50 C220,90 180,130 110,190 Z');
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .scratch-fallback {
+            margin-top: 6px;
+            font-family: 'Mukta', sans-serif;
+            font-size: 13px;
+            color: var(--crimson);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 500;
+        }
+
+        /* ---------- EVENTS ---------- */
+        .event-card {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .event-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .event-karyakram {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .event-karyakram::before,
+        .event-karyakram::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        .event-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(28px, 8vw, 36px);
+            color: var(--crimson);
+            line-height: 1.2;
+        }
+
+        .event-desc {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #4a2a1a;
+            margin: 6px 0;
+            padding: 0 10px;
+        }
+
+        .date-block {
+            margin: 12px 0 8px;
+        }
+
+        .date-block .month {
+            font-family: 'Mukta', sans-serif;
+            font-size: 18px;
+            color: #5a3a2a;
+        }
+
+        .date-block .day-num {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(56px, 14vw, 70px);
+            color: var(--crimson);
+            line-height: 1;
+            margin: 2px 0;
+        }
+
+        .date-block .weekday {
+            font-family: 'Mukta', sans-serif;
+            font-size: 16px;
+            color: #5a3a2a;
+            font-weight: 500;
+        }
+
+        .event-detail-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 14px;
+            font-family: 'Mukta', sans-serif;
+            font-size: 16px;
+            margin: 4px 0;
+        }
+
+        .event-detail-row .label {
+            color: var(--gold);
+            font-weight: 500;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .event-detail-row .value {
+            color: var(--espresso);
+            font-weight: 500;
+            text-align: left;
+            flex: 1;
+            max-width: 240px;
+        }
+
+        .event-detail-row .value small {
+            display: block;
+            font-size: 13px;
+            color: #6b4a3a;
+            font-weight: 400;
+        }
+
+        .road-illustration {
+            width: 100%;
+            max-width: 340px;
+            margin: 14px auto;
+            display: block;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f0e4d0;
+        }
+
+        .map-pins {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 8px 0 12px;
+        }
+
+        .pin-card {
+            flex: 1;
+            max-width: 160px;
+            background: rgba(250, 243, 230, 0.7);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            font-family: 'Mukta', sans-serif;
+        }
+
+        .pin-card .pin-label {
+            background: var(--crimson);
+            color: var(--ivory);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .pin-card .pin-name {
+            font-family: 'Rozha One', serif;
+            font-size: 16px;
+            color: var(--crimson);
+            line-height: 1.2;
+        }
+
+        .pin-card .pin-addr {
+            font-size: 11px;
+            color: #6b4a3a;
+            line-height: 1.4;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 180px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 12px 0;
+            background: #e8e0d0;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .btn {
+            font-family: 'Mukta', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            line-height: 1.3;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--crimson);
+            color: var(--ivory);
+            box-shadow: 0 4px 12px rgba(110, 20, 35, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #8B1E2F;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--crimson);
+            border: 1.5px solid var(--crimson);
+        }
+
+        .btn-outline:hover {
+            background: var(--crimson);
+            color: var(--ivory);
+        }
+
+        /* ---------- COUNTDOWN ---------- */
+        .countdown-grid {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 12px 0 14px;
+        }
+
+        .countdown-box {
+            flex: 1;
+            max-width: 70px;
+            aspect-ratio: 3/4;
+            border-radius: 50px 50px 6px 6px / 30% 30% 6px 6px;
+            border: 2px solid var(--gold);
+            background: var(--ivory-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 4px;
+            box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px var(--gold);
+        }
+
+        .countdown-box .num {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(26px, 8vw, 34px);
+            color: var(--crimson);
+            line-height: 1;
+        }
+
+        .countdown-box .label {
+            font-family: 'Mukta', sans-serif;
+            font-size: 11px;
+            color: #5a3a2a;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        /* ---------- RSVP ---------- */
+        .rsvp-card {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .rsvp-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(28px, 8vw, 34px);
+            color: var(--crimson);
+        }
+
+        .rsvp-sub {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: #5a3a2a;
+            margin-bottom: 12px;
+        }
+
+        .rsvp-label {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: var(--espresso);
+            text-align: left;
+            display: block;
+            margin: 8px 0 4px;
+            font-weight: 500;
+        }
+
+        .rsvp-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #d4c5a8;
+            background: rgba(255, 255, 255, 0.6);
+            font-family: 'Mukta', sans-serif;
+            font-size: 15px;
+            color: var(--espresso);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .rsvp-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 155, 71, 0.15);
+        }
+
+        .rsvp-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d4c5a8;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 8px 0;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            color: var(--espresso);
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .rsvp-option:hover {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .rsvp-option.selected {
+            border-color: var(--crimson);
+            background: rgba(110, 20, 35, 0.06);
+        }
+
+        .rsvp-option .radio-circle {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border-radius: 50%;
+            border: 2px solid #b0a090;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .rsvp-option.selected .radio-circle {
+            border-color: var(--crimson);
+        }
+
+        .rsvp-option.selected .radio-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--crimson);
+        }
+
+        .rsvp-submit {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 40px;
+            border: none;
+            background: var(--crimson);
+            color: var(--ivory);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Mukta', sans-serif;
+            box-shadow: 0 6px 20px rgba(110, 20, 35, 0.3);
+        }
+
+        .rsvp-submit:hover {
+            background: #8B1E2F;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-card {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(30px, 9vw, 38px);
+            color: var(--crimson);
+        }
+
+        .footer-host {
+            font-family: 'Mukta', sans-serif;
+            font-size: 16px;
+            color: var(--espresso);
+            line-height: 1.7;
+            margin: 6px 0;
+            font-weight: 500;
+        }
+
+        .footer-family {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(24px, 7vw, 30px);
+            color: var(--crimson);
+            margin: 4px 0;
+            line-height: 1.3;
+        }
+
+        .footer-blessing {
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--espresso);
+            margin: 10px 0 6px;
+            padding: 0 6px;
+        }
+
+        .footer-shubh {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 20px;
+            color: var(--crimson);
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .share-btn {
+            background: transparent;
+            border: 1.5px solid var(--crimson);
+            color: var(--crimson);
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-family: 'Mukta', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .share-btn:hover {
+            background: var(--crimson);
+            color: var(--ivory);
+        }
+
+        .footer-bar {
+            background: #2b0a0f;
+            color: var(--gold);
+            text-align: center;
+            padding: 20px 16px 30px;
+            font-family: 'Mukta', sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+            border-top: 1px solid rgba(197, 155, 71, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bar .heart {
+            color: #e8a0a8;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: confettiFall 1.8s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx, 100px), var(--ty, 400px)) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .couple-grid {
+                gap: 8px;
+            }
+
+            .pin-card {
+                max-width: 140px;
+                padding: 6px 4px;
+            }
+
+            .countdown-box {
+                max-width: 58px;
+            }
+
+            .btn {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER OVERLAY -->
+    <div id="cover">
+        <div class="cover-content">
+            <div class="cover-ornament">✦ ✦ ✦</div>
+            <div class="cover-title" data-ne="॥ शुभ विवाह ॥" data-en="|| Shubh Vivah ||">॥ शुभ विवाह ॥</div>
+            <div class="cover-sub" data-ne="आदरणीय अतिथिज्यूलाई<br />सादर निमन्त्रणा"
+                data-en="Respectful invitation to<br />our esteemed guests">आदरणीय अतिथिज्यूलाई<br />सादर निमन्त्रणा
+            </div>
+            <div class="cover-seal" id="openSeal">
+                <span data-ne="निम्तो खोल्न<br />छुनुहोस्" data-en="Tap to Open<br />Invitation">निम्तो
+                    खोल्न<br />छुनुहोस्</span>
+            </div>
+            <div class="cover-ornament">✦ ✦ ✦</div>
+        </div>
+    </div>
+
+    <!-- FLOATING UI -->
+    <div class="lang-switch" id="langSwitch">
+        <button class="active" data-lang="ne">ने</button>
+        <button data-lang="en">EN</button>
+    </div>
+
+    <button class="audio-btn" id="audioToggle" aria-label="Play/Pause music">▶</button>
+
+    <div class="scroll-tab" id="scrollTab">
+        <span data-ne="तल सर्नुहोस्" data-en="Scroll Down">तल सर्नुहोस्</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9" />
+        </svg>
+    </div>
+
+    <div id="petals"></div>
+
+    <div id="app">
+
+        <!-- HERO SECTION -->
+        <section class="hero-palace section" id="heroSection">
+            <div class="hero-frame">
+                <!-- REPLACE 'temple.jpg' WITH YOUR IMAGE URL -->
+                <img src="temple.jpg" alt="Pashupatinath Temple" />
+                <div class="hero-arch-decor"></div>
+            </div>
+
+            <div class="om-emblem">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#C59B47" stroke-width="2" opacity="0.5" />
+                    <g fill="#C59B47" opacity="0.8">
+                        <path
+                            d="M50,5 L54,35 L85,20 L58,42 L95,50 L58,58 L85,80 L54,65 L50,95 L46,65 L15,80 L42,58 L5,50 L42,42 L15,20 L46,35 Z" />
+                    </g>
+                    <circle cx="50" cy="50" r="22" fill="#4A1219" stroke="#C59B47" stroke-width="2" />
+                </svg>
+                <span class="om-text">ॐ</span>
+            </div>
+
+            <div class="hero-title" data-ne="॥ श्री गणेशाय नमः ॥" data-en="|| Shree Ganeshay Namah ||">॥ श्री गणेशाय नमः
+                ॥</div>
+            <div class="hero-sub" data-ne="ॐ शुभमस्तु ॥" data-en="Om Shubhamastu ||">ॐ शुभमस्तु ॥</div>
+            <div class="hero-shloka"
+                data-ne="वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
+                data-en="Vakratunda Mahakaya Suryakoti Samaprabha |<br />Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||">
+                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+            </div>
+
+            <div class="scroll-cue" id="scrollCue">
+                <span data-ne="पूरा निम्तो हेर्न तल सर्नुहोस्" data-en="Scroll down to view the full invitation">पूरा
+                    निम्तो हेर्न तल सर्नुहोस्</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- MAIN INVITATION CARD -->
+        <section class="section">
+            <div class="parchment invitation-card">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="card-title" data-ne="शुभ विवाह<br />निमन्त्रणा" data-en="Wedding<br />Invitation">शुभ
+                    विवाह<br />निमन्त्रणा</div>
+                <div class="card-sub" data-ne="सादर सप्रेम निमन्त्रणा !" data-en="Respectful Invitation !">सादर सप्रेम
+                    निमन्त्रणा !</div>
+                <div class="gold-divider"><i>◆</i></div>
+
+                <div class="invite-body" data-ne="श्री गणेश, कुलदेवता तथा पितृदेवहरूको असीम कृपा र आशीर्वादले"
+                    data-en="With the infinite grace and blessings of Lord Ganesha, our family deities, and ancestors">
+                    श्री गणेश, कुलदेवता तथा पितृदेवहरूको असीम कृपा र आशीर्वादले
+                </div>
+
+                <div class="invite-body" style="margin:4px 0;" data-ne="हाम्रा सुपुत्र" data-en="Our Son">हाम्रा सुपुत्र
+                </div>
+                <span class="couple-name" data-ne="चि. सुजन पौडेल" data-en="Chi. Sujan Poudel">चि. सुजन पौडेल</span>
+                <div class="parents" data-ne="श्री मुक्तिनाथ पौडेल तथा श्रीमती अम्बिका पौडेल आचार्यका सुपुत्र"
+                    data-en="Son of Mr. Muktinath Poudel & Mrs. Ambika Poudel Acharya">श्री मुक्तिनाथ पौडेल तथा श्रीमती
+                    अम्बिका पौडेल आचार्यका सुपुत्र</div>
+
+                <div class="invite-body" style="margin:6px 0;" data-ne="को शुभ विवाह" data-en="and">को शुभ विवाह</div>
+
+                <div class="invite-body" style="margin:4px 0;" data-ne="आयुष्मती" data-en="Our Daughter">आयुष्मती</div>
+                <span class="couple-name" data-ne="शिक्षा सुवेदी" data-en="Shiksha Subedi">शिक्षा सुवेदी</span>
+                <div class="parents" data-ne="श्री कपिलदेव सुवेदी तथा श्रीमती शर्मिला अर्यालकी सुपुत्री"
+                    data-en="Daughter of Mr. Kapildev Subedi & Mrs. Sharmila Aryal">श्री कपिलदेव सुवेदी तथा श्रीमती
+                    शर्मिला अर्यालकी सुपुत्री</div>
+
+                <div class="invite-body"
+                    data-ne="सँग तल उल्लेखित शुभ साइत, मिति र स्थानमा सम्पन्न हुन गइरहेको हुँदा उक्त मङ्गलमय अवसरमा हजुरको सपरिवार गरिमामय उपस्थितिका लागि सादर निमन्त्रणा गर्दछौं ।"
+                    data-en="We cordially invite you and your family to grace this auspicious occasion with your presence at the below-mentioned auspicious time, date, and venue.">
+                    सँग तल उल्लेखित शुभ साइत, मिति र स्थानमा सम्पन्न हुन गइरहेको हुँदा उक्त मङ्गलमय अवसरमा हजुरको
+                    सपरिवार गरिमामय उपस्थितिका लागि सादर निमन्त्रणा गर्दछौं ।
+                </div>
+
+                <div class="closing"
+                    data-ne="हजुरको उपस्थिति र शुभाशीर्वाद नै नवदम्पतीका लागि सबैभन्दा ठूलो उपहार हुनेछ ।"
+                    data-en="Your presence and blessings will be the greatest gift for the newlyweds.">
+                    हजुरको उपस्थिति र शुभाशीर्वाद नै नवदम्पतीका लागि सबैभन्दा ठूलो उपहार हुनेछ ।
+                </div>
+            </div>
+        </section>
+
+        <!-- COUPLE SHOWCASE -->
+        <section class="section">
+            <div class="parchment" style="padding-bottom:20px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="couple-grid">
+                    <!-- Groom -->
+                    <div class="couple-frame">
+                        <div class="couple-arch">
+                            <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="210" fill="#f5ede0" />
+                                <rect x="55" y="40" width="50" height="18" rx="6" fill="#6E1423" />
+                                <rect x="60" y="36" width="40" height="8" rx="4" fill="#8B1E2F" />
+                                <ellipse cx="80" cy="75" rx="28" ry="32" fill="#8B5E3C" />
+                                <ellipse cx="80" cy="55" rx="26" ry="15" fill="#2a1a1a" />
+                                <circle cx="70" cy="72" r="3" fill="#2a1a1a" />
+                                <circle cx="90" cy="72" r="3" fill="#2a1a1a" />
+                                <path d="M74,85 Q80,90 86,85" stroke="#2a1a1a" stroke-width="1.5" fill="none" />
+                                <path d="M40,130 Q40,100 80,100 Q120,100 120,130 L120,210 L40,210 Z" fill="#3a1a0a" />
+                                <path d="M50,120 L50,190 M70,120 L70,190 M90,120 L90,190 M110,120 L110,190"
+                                    stroke="#6E1423" stroke-width="2" opacity="0.5" />
+                                <path d="M70,100 L80,115 L90,100" stroke="#C59B47" stroke-width="2" fill="none" />
+                                <circle cx="80" cy="125" r="18" fill="none" stroke="#C59B47" stroke-width="2"
+                                    opacity="0.8" />
+                                <circle cx="65" cy="120" r="4" fill="#e8a0a8" />
+                                <circle cx="95" cy="120" r="4" fill="#e8a0a8" />
+                                <circle cx="80" cy="110" r="4" fill="#e8a0a8" />
+                            </svg>
+                        </div>
+                        <div class="couple-label" data-ne="वर" data-en="Groom">वर</div>
+                        <div class="couple-name-small" data-ne="सुजन पौडेल" data-en="Sujan Poudel">सुजन पौडेल</div>
+                        <div class="couple-parents"
+                            data-ne="श्री मुक्तिनाथ पौडेल तथा श्रीमती अम्बिका पौडेल आचार्यका सुपुत्र"
+                            data-en="Son of Mr. Muktinath Poudel & Mrs. Ambika Poudel Acharya">श्री मुक्तिनाथ पौडेल तथा
+                            श्रीमती अम्बिका पौडेल आचार्यका सुपुत्र</div>
+                    </div>
+                    <!-- Bride -->
+                    <div class="couple-frame">
+                        <div class="couple-arch">
+                            <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="210" fill="#f5ede0" />
+                                <path d="M40,40 Q40,10 80,10 Q120,10 120,40 L120,140 Q120,210 80,210 Q40,210 40,140 Z"
+                                    fill="#6E1423" />
+                                <path d="M50,40 Q50,20 80,20 Q110,20 110,40 L110,130 Q110,200 80,200 Q50,200 50,130 Z"
+                                    fill="#8B1E2F" />
+                                <ellipse cx="80" cy="80" rx="22" ry="28" fill="#f0d0b0" />
+                                <ellipse cx="80" cy="55" rx="24" ry="12" fill="#2a1a1a" />
+                                <circle cx="80" cy="70" r="3" fill="#6E1423" />
+                                <ellipse cx="72" cy="78" rx="3" ry="2" fill="#2a1a1a" />
+                                <ellipse cx="88" cy="78" rx="3" ry="2" fill="#2a1a1a" />
+                                <circle cx="80" cy="85" r="2" fill="#C59B47" opacity="0.8" />
+                                <path d="M74,92 Q80,96 86,92" stroke="#a02030" stroke-width="1.5" fill="none" />
+                                <path d="M60,110 Q80,125 100,110" stroke="#C59B47" stroke-width="2" fill="none" />
+                                <circle cx="80" cy="118" r="3" fill="#C59B47" />
+                                <circle cx="80" cy="130" r="20" fill="none" stroke="#C59B47" stroke-width="2"
+                                    opacity="0.8" />
+                                <circle cx="65" cy="125" r="4" fill="#e8a0a8" />
+                                <circle cx="95" cy="125" r="4" fill="#e8a0a8" />
+                                <circle cx="80" cy="115" r="4" fill="#e8a0a8" />
+                            </svg>
+                        </div>
+                        <div class="couple-label" data-ne="वधू" data-en="Bride">वधू</div>
+                        <div class="couple-name-small" data-ne="शिक्षा सुवेदी" data-en="Shiksha Subedi">शिक्षा सुवेदी
+                        </div>
+                        <div class="couple-parents" data-ne="श्री कपिलदेव सुवेदी तथा श्रीमती शर्मिला अर्यालकी सुपुत्री"
+                            data-en="Daughter of Mr. Kapildev Subedi & Mrs. Sharmila Aryal">श्री कपिलदेव सुवेदी तथा
+                            श्रीमती शर्मिला अर्यालकी सुपुत्री</div>
+                    </div>
+                </div>
+                <div class="shubh-vivah" data-ne="॥ शुभ विवाह ॥" data-en="|| Shubh Vivah ||">॥ शुभ विवाह ॥</div>
+            </div>
+        </section>
+
+        <!-- SCRATCH CARD -->
+        <section class="section">
+            <div class="parchment scratch-container" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="scratch-title" data-ne="मिति हेर्न खुर्कनुहोस्" data-en="Scratch to Reveal the Date">मिति
+                    हेर्न खुर्कनुहोस्</div>
+                <div class="scratch-heart-wrap" id="scratchWrap">
+                    <div class="scratch-heart-bg">
+                        <div class="revealed-content">
+                            <div class="event-label" data-ne="जन्ती प्रस्थान" data-en="Procession Departure">जन्ती
+                                प्रस्थान</div>
+                            <div class="event-date" data-ne="२०८३ मंसिर २६ गते," data-en="Mangsir 26, 2083">२०८३ मंसिर
+                                २६ गते,</div>
+                            <div class="event-date" style="font-size:18px;" data-ne="शनिबार" data-en="Saturday">शनिबार
+                            </div>
+                            <div class="event-time" data-ne="बिहान १०:०० बजे" data-en="10:00 AM">बिहान १०:०० बजे</div>
+                        </div>
+                    </div>
+                    <canvas id="scratchCanvas" width="440" height="400"></canvas>
+                </div>
+                <button class="scratch-fallback" id="revealAllBtn" data-ne="सबै देखाउनुहोस्" data-en="Reveal All">सबै
+                    देखाउनुहोस्</button>
+                <div class="pill-row" style="margin-top:12px;">
+                    <button class="btn btn-primary" onclick="addToCalendar('procession')"
+                        data-ne="मिति सुरक्षित गर्नुहोस्" data-en="Save the Date">मिति सुरक्षित गर्नुहोस्</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT 1: जन्ती प्रस्थान -->
+        <section class="section">
+            <div class="parchment event-card" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="event-karyakram" data-ne="कार्यक्रम" data-en="EVENT">कार्यक्रम</div>
+                <div class="event-icon">
+                    <svg viewBox="0 0 60 60" fill="none" stroke="#6E1423" stroke-width="2">
+                        <path d="M8,38 L8,26 Q8,18 18,18 L42,18 Q52,18 52,26 L52,38" />
+                        <rect x="12" y="30" width="36" height="8" rx="2" fill="#C59B47" opacity="0.3" />
+                        <path d="M16,30 L16,24 Q16,20 22,20 L38,20 Q44,20 44,24 L44,30" />
+                        <line x1="30" y1="10" x2="30" y2="18" stroke="#C59B47" stroke-width="2.5" />
+                        <circle cx="30" cy="8" r="3" fill="#C59B47" />
+                        <path d="M4,38 L56,38" stroke-width="2" />
+                        <path d="M8,42 L14,46 M52,42 L46,46" stroke="#C59B47" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="event-title" data-ne="जन्ती प्रस्थान" data-en="Procession Departure">जन्ती प्रस्थान</div>
+                <div class="event-desc" data-ne="यहाँलाई जन्ती प्रस्थानको लागि पनि हार्दिक निमन्त्रणा गरिन्छ ।"
+                    data-en="You are also cordially invited to the procession departure.">यहाँलाई जन्ती प्रस्थानको लागि
+                    पनि हार्दिक निमन्त्रणा गरिन्छ ।</div>
+                <div class="gold-divider"><i>◆</i></div>
+
+                <div class="date-block">
+                    <div class="month" data-ne="मंसिर" data-en="Mangsir">मंसिर</div>
+                    <div class="day-num" data-ne="२६" data-en="26">२६</div>
+                    <div class="weekday" data-ne="शनिबार, २०८३" data-en="Saturday, 2083">शनिबार, २०८३</div>
+                </div>
+
+                <div class="event-detail-row"><span class="label" data-ne="समय" data-en="Time">समय</span><span
+                        class="value" data-ne="बिहान १०:०० बजे" data-en="10:00 AM">बिहान १०:०० बजे</span></div>
+                <div class="event-detail-row"><span class="label" data-ne="स्थान" data-en="Venue">स्थान</span><span
+                        class="value" data-ne="पौडेल निवास<br /><small>पुलाचौर, बेनी, गण्डकी प्रदेश</small>"
+                        data-en="Poudel Residence<br /><small>Pulachaur, Beni, Gandaki Province</small>">पौडेल
+                        निवास<br /><small>पुलाचौर, बेनी, गण्डकी प्रदेश</small></span></div>
+
+                <div class="road-illustration">
+                    <svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,120 Q50,80 100,100 Q150,120 200,90 Q250,60 300,80 Q330,90 340,100 L340,160 L0,160 Z"
+                            fill="#b8c8a8" opacity="0.6" />
+                        <path d="M0,130 Q80,100 140,120 Q200,140 260,110 Q300,90 340,110 L340,160 L0,160 Z"
+                            fill="#98b088" opacity="0.5" />
+                        <g fill="#5a7a4a" opacity="0.7">
+                            <path d="M40,115 L44,100 L48,115 Z" />
+                            <path d="M36,118 L40,103 L44,118 Z" />
+                            <path d="M280,105 L284,90 L288,105 Z" />
+                            <path d="M276,108 L280,93 L284,108 Z" />
+                            <path d="M170,125 L174,110 L178,125 Z" />
+                        </g>
+                        <path d="M20,130 Q60,110 100,120 Q140,130 180,110 Q220,90 260,100 Q300,110 320,95"
+                            stroke="#8a7a6a" stroke-width="10" fill="none" stroke-linecap="round" />
+                        <path d="M20,130 Q60,110 100,120 Q140,130 180,110 Q220,90 260,100 Q300,110 320,95"
+                            stroke="#d4c0a0" stroke-width="4" fill="none" stroke-dasharray="8,6"
+                            stroke-linecap="round" />
+                        <circle cx="24" cy="128" r="8" fill="#6E1423" />
+                        <circle cx="24" cy="128" r="4" fill="#C59B47" />
+                        <g transform="translate(140,100)">
+                            <rect x="-15" y="-8" width="30" height="16" rx="3" fill="#C59B47" />
+                            <rect x="-12" y="-6" width="8" height="6" rx="1" fill="#f5ede0" />
+                            <rect x="4" y="-6" width="8" height="6" rx="1" fill="#f5ede0" />
+                            <circle cx="-10" cy="10" r="4" fill="#3a1a0a" />
+                            <circle cx="10" cy="10" r="4" fill="#3a1a0a" />
+                        </g>
+                        <path d="M310,85 L310,95 L330,95 L330,85 Z" fill="#6E1423" />
+                        <path d="M305,85 L320,72 L335,85 Z" fill="#8B1E2F" />
+                        <rect x="316" y="88" width="8" height="7" fill="#C59B47" opacity="0.6" />
+                    </svg>
+                </div>
+
+                <div class="map-pins">
+                    <div class="pin-card">
+                        <div class="pin-label" data-ne="जन्ती प्रस्थान स्थान" data-en="Departure Venue">जन्ती प्रस्थान
+                            स्थान</div>
+                        <div class="pin-name" data-ne="पौडेल निवास" data-en="Poudel Residence">पौडेल निवास</div>
+                        <div class="pin-addr" data-ne="पुलाचौर, बेनी" data-en="Pulachaur, Beni">पुलाचौर, बेनी</div>
+                    </div>
+                    <div class="pin-card">
+                        <div class="pin-label" data-ne="विवाह स्थान" data-en="Wedding Venue">विवाह स्थान</div>
+                        <div class="pin-name" data-ne="स्काई राइडर स्कुल" data-en="Sky Rider School">स्काई राइडर स्कुल
+                        </div>
+                        <div class="pin-addr" data-ne="रत्ननगर, चितवन" data-en="Ratnanagar, Chitwan">रत्ननगर, चितवन
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-embed">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.5!2d83.48!3d28.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zUHVsYWNoYXVyLCBHYW5kYWtpIFByb3ZpbmNl!5e0!3m2!1sen!2snp!4v1"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <div class="pill-row">
+                    <a href="https://www.google.com/maps/place/Pulachaur,+Gandaki+Province+33200,+Nepal/@28.3700318,83.4810316,8188m/data=!3m2!1e3!4b1!4m6!3m5!1s0x39960665042b30d9:0xa06def8ac2a64ef8!8m2!3d28.37!4d83.52!16s%2Fm%2F04q996_?entry=tts&g_ep=EgoyMDI2MTExMC4wIOC7DCoASAFQAw%3D%3D&skid=b53c2277-3163-4cc3-b827-1e3193d850d6"
+                        target="_blank" class="btn btn-primary" data-ne="📍 बाटो हेर्नुहोस्"
+                        data-en="📍 Get Directions">📍 बाटो हेर्नुहोस्</a>
+                    <button class="btn btn-outline" onclick="addToCalendar('procession')"
+                        data-ne="क्यालेन्डरमा राख्नुहोस्" data-en="Add to Calendar">क्यालेन्डरमा राख्नुहोस्</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT 2: विवाह समारोह -->
+        <section class="section">
+            <div class="parchment event-card" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="event-icon">
+                    <svg viewBox="0 0 60 60" fill="none" stroke="#6E1423" stroke-width="2">
+                        <ellipse cx="30" cy="40" rx="18" ry="6" fill="#C59B47" opacity="0.3" stroke="#6E1423" />
+                        <path d="M30,34 L30,22" stroke="#6E1423" stroke-width="2" />
+                        <path d="M22,22 Q22,16 30,14 Q38,16 38,22" fill="none" stroke="#C59B47" stroke-width="2" />
+                        <circle cx="30" cy="12" r="4" fill="#C59B47" stroke="#6E1423" stroke-width="1.5" />
+                        <path d="M26,40 L26,36 Q26,34 30,34 Q34,34 34,36 L34,40" stroke="#6E1423" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="event-title" data-ne="विवाह समारोह" data-en="Wedding Ceremony">विवाह समारोह</div>
+                <div class="gold-divider"><i>◆</i></div>
+
+                <div class="date-block">
+                    <div class="month" data-ne="मंसिर" data-en="Mangsir">मंसिर</div>
+                    <div class="day-num" data-ne="२६" data-en="26">२६</div>
+                    <div class="weekday" data-ne="शनिबार, २०८३" data-en="Saturday, 2083">शनिबार, २०८३</div>
+                </div>
+
+                <div class="event-detail-row"><span class="label" data-ne="समय" data-en="Time">समय</span><span
+                        class="value" data-ne="दिउँसो १२:०० बजे" data-en="12:00 PM">दिउँसो १२:०० बजे</span></div>
+                <div class="event-detail-row"><span class="label" data-ne="स्थान" data-en="Venue">स्थान</span><span
+                        class="value" data-ne="स्काई राइडर स्कुल<br /><small>रत्ननगर, चितवन</small>"
+                        data-en="Sky Rider School<br /><small>Ratnanagar, Chitwan</small>">स्काई राइडर
+                        स्कुल<br /><small>रत्ननगर, चितवन</small></span></div>
+
+                <div class="map-embed">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.5!2d84.52!3d27.63!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zU2t5IFJpZGVyIFNjaG9vbCwgUmF0bmFuYWdhciwgQ2hpdHdhbg!5e0!3m2!1sen!2snp!4v1"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <div class="pill-row">
+                    <a href="https://www.google.com/maps/place/Sky+Rider+School+TECHNICAL+and+LIFE+SKILLS+WING/@27.6370901,84.519264,2019m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3994ef5390fcd03b:0x6268f8a93a24a9b2!2sBakulahar+Ratnanagar+Hospital!8m2!3d27.6225547!4d84.5187771!16s%2Fg%2F1hg4_0n1y!3m5!1s0x3994e59e8fff75d3:0x9d158231a9c4fb42!8m2!3d27.6330659!4d84.5205244!16s%2Fg%2F11t4g3b1k3?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank" class="btn btn-primary" data-ne="📍 बाटो हेर्नुहोस्"
+                        data-en="📍 Get Directions">📍 बाटो हेर्नुहोस्</a>
+                    <button class="btn btn-outline" onclick="addToCalendar('wedding')" data-ne="क्यालेन्डरमा राख्नुहोस्"
+                        data-en="Add to Calendar">क्यालेन्डरमा राख्नुहोस्</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT 3: प्रीतिभोज -->
+        <section class="section">
+            <div class="parchment event-card" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="event-icon">
+                    <svg viewBox="0 0 60 60" fill="none" stroke="#6E1423" stroke-width="2">
+                        <ellipse cx="30" cy="42" rx="20" ry="5" fill="#C59B47" opacity="0.2" stroke="#6E1423" />
+                        <path d="M20,38 Q20,26 30,24 Q40,26 40,38" fill="none" stroke="#6E1423" stroke-width="2" />
+                        <path d="M30,24 L30,16" stroke="#6E1423" stroke-width="2" />
+                        <circle cx="30" cy="14" r="3" fill="#C59B47" stroke="#6E1423" stroke-width="1.5" />
+                        <path d="M16,40 Q22,30 30,30 Q38,30 44,40" stroke="#C59B47" stroke-width="1.5" fill="none"
+                            opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="event-title" data-ne="प्रीतिभोज" data-en="Reception">प्रीतिभोज</div>
+                <div class="gold-divider"><i>◆</i></div>
+
+                <div class="date-block">
+                    <div class="month" data-ne="मंसिर" data-en="Mangsir">मंसिर</div>
+                    <div class="day-num" data-ne="२७" data-en="27">२७</div>
+                    <div class="weekday" data-ne="आइतबार, २०८३" data-en="Sunday, 2083">आइतबार, २०८३</div>
+                </div>
+
+                <div class="event-detail-row"><span class="label" data-ne="समय" data-en="Time">समय</span><span
+                        class="value" data-ne="साँझ ६:३० बजेदेखि" data-en="6:30 PM onwards">साँझ ६:३० बजेदेखि</span>
+                </div>
+                <div class="event-detail-row"><span class="label" data-ne="स्थान" data-en="Venue">स्थान</span><span
+                        class="value" data-ne="स्काई राइडर स्कुल<br /><small>रत्ननगर, चितवन</small>"
+                        data-en="Sky Rider School<br /><small>Ratnanagar, Chitwan</small>">स्काई राइडर
+                        स्कुल<br /><small>रत्ननगर, चितवन</small></span></div>
+
+                <div class="map-embed">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.5!2d84.52!3d27.63!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zU2t5IFJpZGVyIFNjaG9vbCwgUmF0bmFuYWdhciwgQ2hpdHdhbg!5e0!3m2!1sen!2snp!4v1"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <div class="pill-row">
+                    <a href="https://www.google.com/maps/place/Sky+Rider+School+TECHNICAL+and+LIFE+SKILLS+WING/@27.6370901,84.519264,2019m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3994ef5390fcd03b:0x6268f8a93a24a9b2!2sBakulahar+Ratnanagar+Hospital!8m2!3d27.6225547!4d84.5187771!16s%2Fg%2F1hg4_0n1y!3m5!1s0x3994e59e8fff75d3:0x9d158231a9c4fb42!8m2!3d27.6330659!4d84.5205244!16s%2Fg%2F11t4g3b1k3?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank" class="btn btn-primary" data-ne="📍 बाटो हेर्नुहोस्"
+                        data-en="📍 Get Directions">📍 बाटो हेर्नुहोस्</a>
+                    <button class="btn btn-outline" onclick="addToCalendar('reception')"
+                        data-ne="क्यालेन्डरमा राख्नुहोस्" data-en="Add to Calendar">क्यालेन्डरमा राख्नुहोस्</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section class="section">
+            <div class="parchment" style="text-align:center;padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="event-title" style="font-size:clamp(24px,7vw,30px);" data-ne="शुभ घडी आउन बाँकी"
+                    data-en="Time remaining for the auspicious hour">शुभ घडी आउन बाँकी</div>
+                <div class="countdown-grid">
+                    <div class="countdown-box"><span class="num" id="cd-days">००</span><span class="label" data-ne="दिन"
+                            data-en="Days">दिन</span></div>
+                    <div class="countdown-box"><span class="num" id="cd-hours">००</span><span class="label"
+                            data-ne="घण्टा" data-en="Hours">घण्टा</span></div>
+                    <div class="countdown-box"><span class="num" id="cd-mins">००</span><span class="label"
+                            data-ne="मिनेट" data-en="Mins">मिनेट</span></div>
+                    <div class="countdown-box"><span class="num" id="cd-secs">००</span><span class="label"
+                            data-ne="सेकेन्ड" data-en="Secs">सेकेन्ड</span></div>
+                </div>
+                <button class="btn btn-primary" onclick="addToCalendar('wedding')"
+                    style="padding:12px 28px;font-size:15px;" data-ne="📅 गुगल क्यालेन्डरमा राख्नुहोस्"
+                    data-en="📅 Add to Google Calendar">📅 गुगल क्यालेन्डरमा राख्नुहोस्</button>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="section">
+            <div class="parchment rsvp-card" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="rsvp-title" data-ne="उपस्थिति जनाउनुहोस्" data-en="RSVP">उपस्थिति जनाउनुहोस्</div>
+                <div class="rsvp-sub" data-ne="हजुरको जवाफ सिधै परिवारसम्म पुग्नेछ ।"
+                    data-en="Your response will go directly to the family.">हजुरको जवाफ सिधै परिवारसम्म पुग्नेछ ।</div>
+
+                <label class="rsvp-label" for="rsvpName" data-ne="हजुरको नाम" data-en="Your Name">हजुरको नाम</label>
+                <input type="text" id="rsvpName" class="rsvp-input" placeholder="हजुरको पूरा नाम लेख्नुहोस्"
+                    data-ph-ne="हजुरको पूरा नाम लेख्नुहोस्" data-ph-en="Enter your full name" />
+
+                <div class="rsvp-option" data-value="attending" id="optAttend">
+                    <span class="radio-circle"></span>
+                    <span data-ne="निम्तो ग्रहण गर्दै अवश्य उपस्थित हुनेछु ।"
+                        data-en="I will definitely attend the invitation.">निम्तो ग्रहण गर्दै अवश्य उपस्थित हुनेछु
+                        ।</span>
+                </div>
+                <div class="rsvp-option" data-value="not_attending" id="optNotAttend">
+                    <span class="radio-circle"></span>
+                    <span data-ne="निम्तो ग्रहण गरेँ, तर केही कारणवश उपस्थित हुन असमर्थ छु ।"
+                        data-en="I accept the invitation, but unfortunately cannot attend.">निम्तो ग्रहण गरेँ, तर केही
+                        कारणवश उपस्थित हुन असमर्थ छु ।</span>
+                </div>
+
+                <button class="rsvp-submit" id="rsvpSubmit" data-ne="जवाफ पठाउनुहोस्" data-en="Send RSVP">जवाफ
+                    पठाउनुहोस्</button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <section class="section">
+            <div class="parchment footer-card" style="padding-bottom:24px;">
+                <div class="corner-flourish corner-tl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-tr"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-bl"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+                <div class="corner-flourish corner-br"><svg viewBox="0 0 40 40">
+                        <path d="M2,38 Q2,2 38,2 M8,38 Q8,8 38,8" />
+                    </svg></div>
+
+                <div class="footer-title" data-ne="दर्शनाभिलाषी" data-en="Seeking Your Presence">दर्शनाभिलाषी</div>
+                <div class="gold-divider"><i>◆</i></div>
+                <div class="footer-host" data-ne="श्री मुक्तिनाथ पौडेल एवं श्रीमती अम्बिका पौडेल आचार्य"
+                    data-en="Mr. Muktinath Poudel & Mrs. Ambika Poudel Acharya">श्री मुक्तिनाथ पौडेल एवं श्रीमती अम्बिका
+                    पौडेल आचार्य</div>
+                <div class="footer-host" data-ne="दाजुभाइ, दिदीबहिनी तथा समस्त परिवारजन"
+                    data-en="Brothers, Sisters, and all family members">दाजुभाइ, दिदीबहिनी तथा समस्त परिवारजन</div>
+                <div class="footer-family" data-ne="समस्त पौडेल परिवार" data-en="Entire Poudel Family">समस्त पौडेल
+                    परिवार</div>
+                <div class="gold-divider"><i>◆</i></div>
+                <div class="footer-blessing"
+                    data-ne="सपरिवार उपस्थित भई नवदम्पतीलाई शुभाशीर्वाद प्रदान गरिदिनुहुन हार्दिक अनुरोध गर्दछौं ।"
+                    data-en="We sincerely request you to attend with your family and bless the newlyweds.">
+                    सपरिवार उपस्थित भई नवदम्पतीलाई शुभाशीर्वाद प्रदान गरिदिनुहुन हार्दिक अनुरोध गर्दछौं ।
+                </div>
+                <div class="footer-shubh" data-ne="॥ शुभ विवाह ॥" data-en="|| Shubh Vivah ||">॥ शुभ विवाह ॥</div>
+                <button class="share-btn" id="shareBtn" data-ne="🔗 निम्तो सेयर गर्नुहोस्"
+                    data-en="🔗 Share Invitation">🔗 निम्तो सेयर गर्नुहोस्</button>
+            </div>
+        </section>
+
+        <!-- FOOTER BAR -->
+        <div class="footer-bar">
+            <span data-ne="मायाले बनाइएको — " data-en="Made with love — ">मायाले बनाइएको — </span>
+            <span style="color:#e8d5b0;" data-ne="समस्त पौडेल परिवार" data-en="Entire Poudel Family">समस्त पौडेल
+                परिवार</span><br />
+            <span style="font-size:11px;opacity:0.6;">© २०८३ · निर्माण तथा विकास: nimto.paramarsha.it</span>
+        </div>
+
+    </div><!-- /app -->
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ============================================================
+        // 1. INVITE CONFIGURATION (Dates, Audio, WhatsApp)
+        // ============================================================
+        const INVITE = {
+            groomName: "सुजन पौडेल",
+            groomNameEn: "Sujan Poudel",
+            brideName: "शिक्षा सुवेदी",
+            brideNameEn: "Shiksha Subedi",
+
+            weddingBS: "२०८३ मंसिर २६ गते, शनिबार",
+            weddingBSEn: "Mangsir 26, 2083 (Saturday)",
+
+            whatsappNumber: "9779800000000", // REPLACE WITH REAL NUMBER
+            audioFile: "Gayatri Mantra ll 5 Times ll By Anuradha Paudwal ll Full Audio Song ll Bhakti Sagar.mp3"
+        };
+
+        // ============================================================
+        // 2. FULL BILINGUAL TRANSLATION ENGINE
+        // ============================================================
+        function setLanguage(lang) {
+            // Translate all elements with data-ne and data-en attributes
+            document.querySelectorAll('[data-ne][data-en]').forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    el.placeholder = el.getAttribute(`data-ph-${lang}`);
+                } else {
+                    // Using innerHTML to support <br> tags in translations
+                    el.innerHTML = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'ne' ? 'ne' : 'en';
+
+            // Update document title
+            document.title = lang === 'ne' ? 'शुभ विवाह — सुजन र शिक्षा' : 'Wedding Invitation — Sujan weds Shiksha';
+        }
+
+        const langButtons = document.querySelectorAll('.lang-switch button');
+        let currentLang = 'ne';
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLang = btn.dataset.lang;
+                langButtons.forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+                setLanguage(currentLang);
+            });
+        });
+
+        // ============================================================
+        // 3. FLOATING ROSE PETALS
+        // ============================================================
+        (function createPetals() {
+            const container = document.getElementById('petals');
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = 8 + Math.random() * 12;
+                petal.style.width = size + 'px';
+                petal.style.height = size * 0.8 + 'px';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = 8 + Math.random() * 12 + 's';
+                petal.style.animationDelay = Math.random() * 10 + 's';
+                petal.style.opacity = 0.3 + Math.random() * 0.4;
+                petal.style.background = `hsl(${340 + Math.random() * 20}, 50%, ${60 + Math.random() * 20}%)`;
+                container.appendChild(petal);
+            }
+        })();
+
+        // ============================================================
+        // 4. COVER OVERLAY & AUDIO (WITH ROBUST FALLBACK)
+        // ============================================================
+        const cover = document.getElementById('cover');
+        const openSeal = document.getElementById('openSeal');
+        const audioBtn = document.getElementById('audioToggle');
+        let audio = null;
+        let isPlaying = false;
+        let fallbackCtx = null;
+        let fallbackGain = null;
+        let fallbackOsc = null;
+
+        function initAudio() {
+            if (audio) return;
+            audio = new Audio();
+            audio.src = INVITE.audioFile;
+            audio.loop = true;
+            audio.volume = 0.35;
+
+            // Handle missing file gracefully
+            audio.addEventListener('error', () => {
+                console.log('Audio file not found. Using gentle web audio fallback.');
+                if (!fallbackCtx) {
+                    try {
+                        const AudioContext = window.AudioContext || window.webkitAudioContext;
+                        fallbackCtx = new AudioContext();
+                        fallbackOsc = fallbackCtx.createOscillator();
+                        fallbackGain = fallbackCtx.createGain();
+                        fallbackOsc.type = 'sine';
+                        fallbackOsc.frequency.value = 432; // Healing frequency
+                        fallbackGain.gain.value = 0.06;
+                        fallbackOsc.connect(fallbackGain);
+                        fallbackGain.connect(fallbackCtx.destination);
+                        fallbackOsc.start();
+                    } catch (e) {
+                        console.warn('Web Audio API not supported');
+                    }
+                }
+            });
+        }
+
+        function playAudio() {
+            initAudio();
+            if (audio && audio.error) {
+                // Use fallback
+                if (fallbackCtx) {
+                    fallbackCtx.resume();
+                    fallbackGain.gain.setTargetAtTime(0.06, fallbackCtx.currentTime, 0.3);
+                }
+            } else if (audio) {
+                audio.play().catch(() => {
+                    // Autoplay blocked or file missing
+                    if (fallbackCtx) {
+                        fallbackCtx.resume();
+                        fallbackGain.gain.setTargetAtTime(0.06, fallbackCtx.currentTime, 0.3);
+                    }
+                });
+            }
+            isPlaying = true;
+            audioBtn.textContent = '⏸';
+        }
+
+        function pauseAudio() {
+            if (audio && !audio.error) {
+                audio.pause();
+            }
+            if (fallbackCtx) {
+                fallbackGain.gain.setTargetAtTime(0, fallbackCtx.currentTime, 0.1);
+            }
+            isPlaying = false;
+            audioBtn.textContent = '▶';
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        }
+
+        openSeal.addEventListener('click', () => {
+            cover.classList.add('hidden');
+            playAudio();
+            setTimeout(() => {
+                document.getElementById('heroSection').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        });
+
+        audioBtn.addEventListener('click', toggleAudio);
+
+        // ============================================================
+        // 5. SCROLL TAB
+        // ============================================================
+        document.getElementById('scrollTab').addEventListener('click', () => {
+            const sections = document.querySelectorAll('.section');
+            let next = null;
+            for (let s of sections) {
+                const rect = s.getBoundingClientRect();
+                if (rect.top > 80) { next = s; break; }
+            }
+            if (next) next.scrollIntoView({ behavior: 'smooth' });
+            else window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        });
+
+        document.getElementById('scrollCue').addEventListener('click', () => {
+            document.querySelectorAll('.section')[1]?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================================
+        // 6. SCRATCH CARD
+        // ============================================================
+        (function initScratchCard() {
+            const canvas = document.getElementById('scratchCanvas');
+            const ctx = canvas.getContext('2d');
+            const wrap = document.getElementById('scratchWrap');
+            const revealBtn = document.getElementById('revealAllBtn');
+
+            const W = 440, H = 400;
+            canvas.width = W;
+            canvas.height = H;
+
+            function drawFoil() {
+                ctx.clearRect(0, 0, W, H);
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, '#d4a0a8');
+                grad.addColorStop(0.3, '#e8c0c0');
+                grad.addColorStop(0.6, '#d4a0a8');
+                grad.addColorStop(1, '#c89098');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                for (let i = 0; i < 40; i++) {
+                    const x = Math.random() * W;
+                    const y = Math.random() * H;
+                    ctx.beginPath();
+                    ctx.arc(x, y, Math.random() * 3 + 1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.font = '600 28px "Mukta", sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Draw text based on current language
+                const isNepali = document.documentElement.lang === 'ne';
+                ctx.fillText(isNepali ? 'खुर्कनुहोस्' : 'Scratch', W / 2, H / 2 - 20);
+
+                ctx.font = '400 18px "Mukta", sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                ctx.fillText(isNepali ? 'मिति हेर्न' : 'to reveal', W / 2, H / 2 + 25);
+            }
+            drawFoil();
+
+            // Redraw when language changes
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setTimeout(drawFoil, 50); // slight delay to allow DOM update
+                });
+            });
+
+            let isDrawing = false;
+            let scratched = 0;
+
+            function scratch(e) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                const x = (clientX - rect.left) * scaleX;
+                const y = (clientY - rect.top) * scaleY;
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 35, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalCompositeOperation = 'source-over';
+
+                scratched++;
+                if (scratched > 80) {
+                    revealAll();
+                }
+            }
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+            canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratch(e); });
+            canvas.addEventListener('mouseup', () => { isDrawing = false; });
+            canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; scratch(e); }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
+            canvas.addEventListener('touchend', () => { isDrawing = false; });
+
+            function revealAll() {
+                ctx.clearRect(0, 0, W, H);
+                burstConfetti();
+            }
+
+            revealBtn.addEventListener('click', revealAll);
+
+            function burstConfetti() {
+                const colors = ['#C59B47', '#e8a0a8', '#6E1423', '#FAF3E6', '#d4a0a8'];
+                const rect = wrap.getBoundingClientRect();
+                for (let i = 0; i < 50; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = (rect.left + rect.width / 2) + 'px';
+                    piece.style.top = (rect.top + rect.height / 2) + 'px';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = 80 + Math.random() * 250;
+                    piece.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                    piece.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                    piece.style.width = (6 + Math.random() * 10) + 'px';
+                    piece.style.height = (6 + Math.random() * 10) + 'px';
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 2000);
+                }
+            }
+        })();
+
+        // ============================================================
+        // 7. COUNTDOWN
+        // ============================================================
+        (function initCountdown() {
+            // -------------------------------------------------------------
+            // COUNTDOWN TARGET DATE
+            // -------------------------------------------------------------
+            // OPTION 1: Fixed Date (e.g., Mangsir 26, 2083 -> Dec 12, 2026)
+            // const target = new Date('2026-12-12T10:00:00+05:45').getTime();
+
+            // OPTION 2: Dynamic (Always exactly 23 Days, 0 Hours, 0 Mins from right now)
+            // This is perfect for testing to see exactly 23 days left.
+            const target = new Date().getTime() + (23 * 24 * 60 * 60 * 1000);
+
+            // Note: If you want to set the actual wedding date, comment out OPTION 2 
+            // and uncomment OPTION 1 above, changing the date to the actual wedding day.
+
+            function padNepali(num) {
+                const nepDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+                return String(num).padStart(2, '0').split('').map(d => nepDigits[parseInt(d)]).join('');
+            }
+
+            function padEnglish(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function update() {
+                const now = new Date().getTime();
+                let diff = target - now;
+
+                if (diff < 0) diff = 0; // Prevent negative numbers after the wedding
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const isNepali = document.documentElement.lang === 'ne';
+                const pad = isNepali ? padNepali : padEnglish;
+
+                // Update the DOM elements
+                document.getElementById('cd-days').textContent = pad(days);
+                document.getElementById('cd-hours').textContent = pad(hours);
+                document.getElementById('cd-mins').textContent = pad(mins);
+                document.getElementById('cd-secs').textContent = pad(secs);
+            }
+
+            // Run immediately, then every second
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // ============================================================
+        // 8. RSVP HANDLING
+        // ============================================================
+        (function initRSVP() {
+            let selectedOption = null;
+            const optAttend = document.getElementById('optAttend');
+            const optNotAttend = document.getElementById('optNotAttend');
+            const nameInput = document.getElementById('rsvpName');
+            const submitBtn = document.getElementById('rsvpSubmit');
+
+            function selectOption(el) {
+                [optAttend, optNotAttend].forEach(o => o.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedOption = el.dataset.value;
+            }
+
+            optAttend.addEventListener('click', () => selectOption(optAttend));
+            optNotAttend.addEventListener('click', () => selectOption(optNotAttend));
+
+            submitBtn.addEventListener('click', () => {
+                const isNepali = document.documentElement.lang === 'ne';
+                const name = nameInput.value.trim();
+
+                if (!name) {
+                    alert(isNepali ? 'कृपया हजुरको नाम लेख्नुहोस् ।' : 'Please enter your name.');
+                    return;
+                }
+                if (!selectedOption) {
+                    alert(isNepali ? 'कृपया उपस्थिति विकल्प छान्नुहोस् ।' : 'Please select an attendance option.');
+                    return;
+                }
+
+                const message = selectedOption === 'attending'
+                    ? (isNepali ? `नमस्ते! म ${name}। मैले निम्तो ग्रहण गर्दै अवश्य उपस्थित हुनेछु। 🙏` : `Hello! I am ${name}. I will definitely attend the wedding. 🙏`)
+                    : (isNepali ? `नमस्ते! म ${name}। मैले निम्तो ग्रहण गरेँ, तर केही कारणवश उपस्थित हुन असमर्थ छु। 🙏` : `Hello! I am ${name}. I accept the invitation, but unfortunately cannot attend. 🙏`);
+
+                const waUrl = `https://wa.me/INVITE.whatsappNumber?text={encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank');
+            });
+        })();
+
+        // ============================================================
+        // 9. SHARE BUTTON
+        // ============================================================
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            const isNepali = document.documentElement.lang === 'ne';
+            const shareData = {
+                title: isNepali ? 'शुभ विवाह — सुजन र शिक्षा' : 'Wedding Invitation — Sujan weds Shiksha',
+                text: isNepali ? 'हार्दिक निमन्त्रणा! सुजन र शिक्षाको शुभ विवाहमा हजुरलाई सादर आमन्त्रणा गर्दछौं।' : 'You are cordially invited to the wedding of Sujan and Shiksha.',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                try { await navigator.share(shareData); } catch (e) { /* cancelled */ }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert(isNepali ? 'लिंक कपी भयो! कृपया सेयर गर्नुहोस्।' : 'Link copied! Please share it.');
+                } catch (e) {
+                    prompt(isNepali ? 'कृपया यो लिंक सेयर गर्नुहोस्:' : 'Please share this link:', window.location.href);
+                }
+            }
+        });
+
+        // ============================================================
+        // 10. GOOGLE CALENDAR INTEGRATION
+        // ============================================================
+        window.addToCalendar = function (eventKey) {
+            const isNepali = document.documentElement.lang === 'ne';
+            const events = {
+                procession: {
+                    title: isNepali ? "जन्ती प्रस्थान" : "Procession Departure",
+                    venue: isNepali ? "पौडेल निवास, पुलाचौर, बेनी" : "Poudel Residence, Pulachaur, Beni"
+                },
+                wedding: {
+                    title: isNepali ? "विवाह समारोह" : "Wedding Ceremony",
+                    venue: isNepali ? "स्काई राइडर स्कुल, रत्ननगर, चितवन" : "Sky Rider School, Ratnanagar, Chitwan"
+                },
+                reception: {
+                    title: isNepali ? "प्रीतिभोज" : "Reception",
+                    venue: isNepali ? "स्काई राइडर स्कुल, रत्ननगर, चितवन" : "Sky Rider School, Ratnanagar, Chitwan"
+                }
+            }[eventKey];
+
+            if (!events) return;
+
+            let startTime, endTime;
+            if (eventKey === 'procession') {
+                startTime = '20271211T100000';
+                endTime = '20271211T120000';
+            } else if (eventKey === 'wedding') {
+                startTime = '20271211T120000';
+                endTime = '20271211T160000';
+            } else {
+                startTime = '20271212T183000';
+                endTime = '20271212T220000';
+            }
+
+            const title = encodeURIComponent(events.title + ' — ' + INVITE.groomNameEn + ' & ' + INVITE.brideNameEn);
+            const location = encodeURIComponent(events.venue);
+            const details = encodeURIComponent('Wedding Invitation — ' + INVITE.groomNameEn + ' & ' + INVITE.brideNameEn);
+
+            const dates = startTime + '/' + endTime;
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=title&dates={dates}&location=location&details={details}&ctz=Asia/Kathmandu`;
+
+            window.open(url, '_blank');
+        };
+
+        // ============================================================
+        // 11. INITIAL SMOOTH SCROLL / COVER
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            cover.classList.remove('hidden');
+        });
+
+        // ============================================================
+        // 12. ADDITIONAL POLISH: SMOOTH SECTION REVEAL
+        // ============================================================
+        (function observeSections() {
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach((s, i) => {
+                if (i > 1) {
+                    s.style.opacity = '0';
+                    s.style.transform = 'translateY(20px)';
+                    s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                }
+                observer.observe(s);
+            });
+        })();
+
+        // ============================================================
+        // 13. COVER OVERLAY BODY LOCK
+        // ============================================================
+        (function bodyLock() {
+            if (!cover.classList.contains('hidden')) {
+                document.body.style.overflow = 'hidden';
+            }
+            openSeal.addEventListener('click', () => {
+                document.body.style.overflow = '';
+            });
+            const observer = new MutationObserver(() => {
+                if (cover.classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                    observer.disconnect();
+                }
+            });
+            observer.observe(cover, { attributes: true, attributeFilter: ['class'] });
+        })();
+
+        console.log('💒 Nepali Wedding Invitation loaded successfully with full translation.');
+    </script>
+
+</body>
+
+</html>
